@@ -13,6 +13,7 @@ public extension TargetDependency.SPM {
     static let CocoaLumberjackSwift: TargetDependency = .external(name: "CocoaLumberjackSwift")
 
     static let Lottie: TargetDependency = .external(name: "Lottie")
+    static let DequeModule: TargetDependency = .external(name: "DequeModule")
     static let Collection: TargetDependency = .external(name: "Collections")
     static let CombineExt: TargetDependency = .external(name: "CombineExt")
 
