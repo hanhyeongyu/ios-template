@@ -11,7 +11,7 @@ let AppUtil: Target = .createWithoutResource(
 let Event: Target = .createWithoutResource(
     targetName: "Event",
     sources: "Sources/Event/**",
-    dependencies: []
+    dependencies: [.SPM.DequeModule]
 )
 
 let LogUtil: Target = .createWithoutResource(
