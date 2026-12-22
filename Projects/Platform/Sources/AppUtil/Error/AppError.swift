@@ -52,7 +52,7 @@ extension AppError {
         if let errorInfo = try? AppJSONDecoder.custom.decode(ErrorInfo.self, from: data) {
             self = .ApiFailed(reason: errorInfo.code, errorInfo: errorInfo)
         } else {
-            return nil
+            self = .ApiFailed(reason: .Unknown, errorInfo: nil)
         }
     }
 
