@@ -326,7 +326,7 @@ extension ApiImp {
         } else if let afError = response.error, self.getError(error:afError) == nil {
             DDLogError("response:\n not api error: \(afError)")
             throw afError
-        } else if Output.self == Empty.self, let _ = response.response {
+        } else if Output.self == Empty.self, let http = response.response, 200 ..< 300 ~= http.statusCode {
             return Empty() as! Output
         } else if  let data = response.data, let response = response.response {
             if let appError = AppError(response: response, data: data) {
