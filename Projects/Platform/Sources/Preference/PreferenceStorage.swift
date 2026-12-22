@@ -128,7 +128,7 @@ public final class PreferenceStorage {
     public subscript(dynamicMember keyPath: KeyPath<PreferenceKeys, Key<Int>>) -> Int {
         get {
             let key = prefKeys[keyPath: keyPath]
-            return userDefaults.integer(forKey: key.name)
+            return userDefaults.object(forKey: key.name) == nil ? key.defaultValue : userDefaults.integer(forKey: key.name)
         }
         set {
             let key = prefKeys[keyPath: keyPath]
@@ -140,7 +140,7 @@ public final class PreferenceStorage {
     public subscript(dynamicMember keyPath: KeyPath<PreferenceKeys, Key<Float>>) -> Float {
         get {
             let key = prefKeys[keyPath: keyPath]
-            return userDefaults.float(forKey: key.name)
+            return userDefaults.object(forKey: key.name) == nil ? key.defaultValue : userDefaults.float(forKey: key.name)
         }
         set {
             let key = prefKeys[keyPath: keyPath]
@@ -152,7 +152,7 @@ public final class PreferenceStorage {
     public subscript(dynamicMember keyPath: KeyPath<PreferenceKeys, Key<Float>>) -> Double {
         get {
             let key = prefKeys[keyPath: keyPath]
-            return userDefaults.double(forKey: key.name)
+            return userDefaults.object(forKey: key.name) == nil ? Double(key.defaultValue) : userDefaults.double(forKey: key.name)
         }
         set {
             let key = prefKeys[keyPath: keyPath]
@@ -164,7 +164,7 @@ public final class PreferenceStorage {
     public subscript(dynamicMember keyPath: KeyPath<PreferenceKeys, Key<Bool>>) -> Bool {
         get {
             let key = prefKeys[keyPath: keyPath]
-            return userDefaults.bool(forKey: key.name)
+            return userDefaults.object(forKey: key.name) == nil ? key.defaultValue : userDefaults.bool(forKey: key.name)
         }
         set {
             let key = prefKeys[keyPath: keyPath]
